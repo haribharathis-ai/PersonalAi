@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari AI — CBSE Teacher Productivity Assistant</title>
+  <meta name="description" content="Hari AI is a productivity assistant for CBSE teachers, created by Haribharathi. Chat, generate images, create lesson plans, question papers, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/index.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ PRELOADER ═══════════════ -->
+  <div id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-logo">
+        <div class="preloader-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+            <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="24" cy="24" r="4" fill="currentColor"/>
+            <line x1="24" y1="4" x2="24" y2="12" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+            <line x1="24" y1="36" x2="24" y2="44" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+            <line x1="4" y1="24" x2="12" y2="24" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+            <line x1="36" y1="24" x2="44" y2="24" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+          </svg>
+        </div>
+        <h1 class="preloader-title">Hari AI</h1>
+      </div>
+      <p class="preloader-subtitle">Intelligent Teaching Assistant</p>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN APP ═══════════════ -->
+  <div id="app" class="hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+            <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="24" cy="24" r="4" fill="currentColor"/>
+          </svg>
+          <span>Hari AI</span>
+        </div>
+        <button id="new-chat-btn" class="icon-btn" title="New Chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="chat" id="nav-chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <span>Chat</span>
+        </button>
+        <button class="nav-item" data-view="image" id="nav-image">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Image Gen</span>
+        </button>
+        <button class="nav-item" data-view="tools" id="nav-tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          <span>Tools</span>
+        </button>
+      </nav>
+
+      <!-- Chat History -->
+      <div class="sidebar-section">
+        <h3 class="sidebar-section-title">Recent Chats</h3>
+        <div id="chat-history-list" class="chat-history-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- User Profile -->
+      <div class="sidebar-footer">
+        <div id="user-profile" class="user-profile">
+          <img id="user-avatar" src="" alt="Avatar" class="user-avatar" />
+          <div class="user-info">
+            <span id="user-name" class="user-name"></span>
+            <span id="user-email" class="user-email"></span>
+          </div>
+          <button id="logout-btn" class="icon-btn" title="Sign Out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Toggle -->
+    <button id="sidebar-toggle" class="sidebar-toggle">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+      <div class="mobile-topbar">
+        <button id="mobile-new-chat-btn" class="icon-btn" title="New Chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div>
+          <span class="mobile-kicker">Hari AI</span>
+          <strong id="mobile-view-title">Chat</strong>
+        </div>
+      </div>
+
+      <!-- ═══ CHAT VIEW ═══ -->
+      <div id="chat-view" class="view active">
+        <div id="chat-messages" class="chat-messages">
+          <!-- Welcome message -->
+          <div id="welcome-screen" class="welcome-screen">
+            <div class="welcome-icon">
+              <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+                <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+                <circle cx="24" cy="24" r="4" fill="currentColor" opacity="0.8"/>
+              </svg>
+            </div>
+            <h2>How can I help you today?</h2>
+            <p>I'm your CBSE teaching assistant. Ask me anything about lesson planning, assessments, curriculum, or teaching strategies.</p>
+            <div class="welcome-suggestions">
+              <button class="suggestion-chip" data-prompt="Create a lesson plan for Class 10 Science - Chemical Reactions and Equations"><span>Lesson plan</span>Chemical reactions</button>
+              <button class="suggestion-chip" data-prompt="Generate a CBSE question paper for Class 12 Mathematics with marking scheme"><span>Question paper</span>Class 12 mathematics</button>
+              <button class="suggestion-chip" data-prompt="Draft a parent communication for a student who is performing well but needs improvement in participation"><span>Parent note</span>Constructive progress update</button>
+              <button class="suggestion-chip" data-prompt="Summarize the CBSE Class 9 English syllabus with key learning outcomes"><span>Syllabus brief</span>Class 9 English outcomes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-container">
+          <div id="file-preview-container" class="file-preview-container hidden">
+            <div class="file-preview-card">
+              <span id="file-preview-name">document.pdf</span>
+              <button id="remove-file-btn" class="icon-btn-small">&times;</button>
+            </div>
+          </div>
+          <div class="chat-input-wrapper">
+            <input type="file" id="file-upload" accept="image/*,.pdf" class="hidden" />
+            <button id="attach-btn" class="icon-btn" title="Upload PDF or Image">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <button id="mic-btn" class="icon-btn" title="Voice Chat">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+            </button>
+            <textarea id="chat-input" class="chat-input" placeholder="Ask Hari AI or upload a file..." rows="1"></textarea>
+            <button id="send-btn" class="send-btn" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <p class="input-hint">Hari AI - Created by Haribharathi. Verify critical outputs before use.</p>
+        </div>
+      </div>
+
+      <!-- ═══ IMAGE VIEW ═══ -->
+      <div id="image-view" class="view">
+        <div class="image-gen-container">
+          <div class="image-gen-header">
+            <h2>Image Generation</h2>
+            <p>Create teaching visuals, diagrams, and illustrations with AI</p>
+          </div>
+          <div id="generated-images" class="generated-images">
+            <div class="image-placeholder">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Generated teaching visuals will appear here.</span>
+            </div>
+          </div>
+          <div class="image-input-container">
+            <div class="chat-input-wrapper">
+              <textarea id="image-input" class="chat-input" placeholder="Describe the image you want to create..." rows="1"></textarea>
+              <button id="image-send-btn" class="send-btn" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TOOLS VIEW ═══ -->
+      <div id="tools-view" class="view">
+        <div class="tools-container">
+          <div class="tools-header">
+            <h2>Teacher Productivity Tools</h2>
+            <p>Quick-access AI tools tailored for CBSE educators</p>
+          </div>
+          <div class="tools-grid">
+
+            <div class="tool-card" data-tool="lesson-plan">
+              <div class="tool-icon">LP</div>
+              <h3>Lesson Plan Generator</h3>
+              <p>Create structured CBSE-aligned lesson plans with objectives, activities, and assessments</p>
+            </div>
+
+            <div class="tool-card" data-tool="question-paper">
+              <div class="tool-icon">QP</div>
+              <h3>Question Paper Builder</h3>
+              <p>Generate complete question papers with marking schemes in CBSE format</p>
+            </div>
+
+            <div class="tool-card" data-tool="rubric">
+              <div class="tool-icon">RB</div>
+              <h3>Rubric Generator</h3>
+              <p>Design assessment rubrics with clear criteria and performance levels</p>
+            </div>
+
+            <div class="tool-card" data-tool="parent-communication">
+              <div class="tool-icon">PC</div>
+              <h3>Parent Communication</h3>
+              <p>Draft professional progress reports, PTM notes, and parent emails</p>
+            </div>
+
+            <div class="tool-card" data-tool="syllabus-summary">
+              <div class="tool-icon">SS</div>
+              <h3>Syllabus Summarizer</h3>
+              <p>Condense chapters into key concepts, definitions, and teaching notes</p>
+            </div>
+
+            <div class="tool-card" data-tool="learning-outcomes">
+              <div class="tool-icon">LO</div>
+              <h3>Learning Outcome Mapper</h3>
+              <p>Map activities to CBSE learning outcomes and Bloom's Taxonomy levels</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ═══ TOOL MODAL ═══ -->
+    <div id="tool-modal" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modal-title"></h2>
+          <button id="modal-close" class="icon-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body">
+          <!-- Dynamic form fields -->
+        </div>
+        <div id="modal-result" class="modal-result hidden">
+          <div id="modal-result-content"></div>
+        </div>
+        <div class="modal-footer">
+          <button id="modal-generate" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Generate
+          </button>
+          <button id="modal-copy" class="btn-secondary hidden">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+          <button id="modal-pdf" class="btn-secondary hidden">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 18h4"/></svg>
+            PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ API KEY MODAL ═══ -->
+    <div id="apikey-modal" class="modal-overlay hidden">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h2>Configure API Key</h2>
+        </div>
+        <div class="modal-body">
+          <p class="modal-desc">Enter your API key to enable AI responses on this device.</p>
+          <input type="password" id="apikey-input" class="text-input" placeholder="Paste your API key..." />
+        </div>
+        <div class="modal-footer">
+          <button id="apikey-save" class="btn-primary">Save & Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LIVE AUDIO OVERLAY ═══ -->
+    <div id="live-audio-overlay" class="modal-overlay hidden">
+      <div class="live-audio-modal">
+        <div class="live-header">
+          <div class="live-indicator">
+            <span class="live-dot"></span>
+            <span>Live Voice Chat</span>
+          </div>
+          <button id="live-close-btn" class="icon-btn" title="End Call">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        
+        <div class="live-visualizer">
+          <div class="orb-container">
+            <div id="ai-orb" class="orb ai-orb"></div>
+            <div id="user-orb" class="orb user-orb"></div>
+          </div>
+        </div>
+        
+        <div class="live-controls">
+          <button id="live-mute-btn" class="live-control-btn" title="Mute Microphone">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+          </button>
+          <button id="live-end-btn" class="live-control-btn end-call" title="End Call">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path><line x1="23" y1="1" x2="1" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
